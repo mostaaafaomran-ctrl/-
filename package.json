@@ -1,0 +1,13 @@
+{
+  "name": "security-foundation",
+  "version": "1.0.0",
+  "description": "Foundational security infrastructure for the repository",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "packageManager": "pnpm@10.3.0",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
