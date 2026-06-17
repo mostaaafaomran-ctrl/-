@@ -7,6 +7,13 @@
 id_rsa*
 id_ed25519*
 secrets.json
+.netrc
+.npmrc
+.yarnrc
+.bash_history
+.zsh_history
+.node_repl_history
+.python_history
 
 # Dependencies
 node_modules/
@@ -22,3 +29,5 @@ out/
 .vscode/
 .idea/
 .DS_Store
+*.swp
+*.swo
