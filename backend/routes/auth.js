@@ -20,8 +20,16 @@ router.post('/register', async (req, res) => {
     await user.save();
 
     const payload = { user: { id: user.id } };
-    jwt.sign(payload, process.env.JWT_SECRET || 'supersecretkey123', { expiresIn: 360000 }, (err, token) => {
-      if (err) throw err;
+    if (!process.env.JWT_SECRET) {
+      console.error('CRITICAL: JWT_SECRET is not defined in the environment.');
+      return res.status(500).json({ msg: 'Authentication configuration error' });
+    }
+
+    jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: 360000 }, (err, token) => {
+      if (err) {
+        console.error('JWT Signing Error:', err);
+        return res.status(500).json({ msg: 'Token generation failed' });
+      }
       res.json({ token });
     });
   } catch (err) {
@@ -42,8 +50,16 @@ router.post('/login', async (req, res) => {
     if (!isMatch) return res.status(400).json({ msg: 'Invalid Credentials' });
 
     const payload = { user: { id: user.id } };
-    jwt.sign(payload, process.env.JWT_SECRET || 'supersecretkey123', { expiresIn: 360000 }, (err, token) => {
-      if (err) throw err;
+    if (!process.env.JWT_SECRET) {
+      console.error('CRITICAL: JWT_SECRET is not defined in the environment.');
+      return res.status(500).json({ msg: 'Authentication configuration error' });
+    }
+
+    jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: 360000 }, (err, token) => {
+      if (err) {
+        console.error('JWT Signing Error:', err);
+        return res.status(500).json({ msg: 'Token generation failed' });
+      }
       res.json({ token });
     });
   } catch (err) {
