@@ -92,6 +92,12 @@ router.post('/upgrade-vip', auth, async (req, res) => {
 // @route   POST api/user/transfer
 router.post('/transfer', auth, async (req, res) => {
   const { recipientUsername, amount } = req.body;
+
+  // Security: Validate amount is a positive number to prevent negative transfer exploit
+  if (typeof amount !== 'number' || amount <= 0) {
+    return res.status(400).json({ msg: 'Invalid amount' });
+  }
+
   try {
     const sender = await User.findById(req.user.id);
     if (sender.coins < amount) return res.status(400).json({ msg: 'Insufficient coins' });
