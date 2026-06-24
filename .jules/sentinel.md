@@ -1,0 +1,4 @@
+## 2025-05-15 - [Negative Value Exploit & Hardcoded JWT Secret]
+**Vulnerability:** Lack of numeric input validation in financial routes (`/api/user/transfer`, `/api/auction/*`) allowed negative value exploits (e.g., stealing coins by transferring a negative amount). Additionally, hardcoded JWT secret fallbacks in `auth.js` and middleware compromised production security if environment variables were missing.
+**Learning:** Even with database-level checks (like `sender.coins < amount`), negative inputs can invert the logic (e.g., `100 < -50` is false, so it proceeds, and `coins -= -50` becomes `coins += 50`). Authentication must also fail closed if the configuration is incomplete.
+**Prevention:** Always use a centralized validation utility for all user-provided numeric inputs. Never provide hardcoded fallbacks for cryptographic secrets; ensure the application fails securely if they are absent.

@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const auth = require('../middleware/auth');
 const User = require('../models/User');
+const { isValidAmount } = require('../utils/validation');
 
 // @route   GET api/user/me
 router.get('/me', auth, async (req, res) => {
@@ -92,6 +93,12 @@ router.post('/upgrade-vip', auth, async (req, res) => {
 // @route   POST api/user/transfer
 router.post('/transfer', auth, async (req, res) => {
   const { recipientUsername, amount } = req.body;
+
+  // Validate amount to prevent negative transfers or non-numeric values
+  if (!isValidAmount(amount)) {
+    return res.status(400).json({ msg: 'Invalid amount' });
+  }
+
   try {
     const sender = await User.findById(req.user.id);
     if (sender.coins < amount) return res.status(400).json({ msg: 'Insufficient coins' });
