@@ -4,6 +4,7 @@ const auth = require('../middleware/auth');
 const Auction = require('../models/Auction');
 const User = require('../models/User');
 const Item = require('../models/Item');
+const { isValidPositiveInteger } = require('../utils/validation');
 
 // @route   GET api/auction
 router.get('/', async (req, res) => {
@@ -18,6 +19,11 @@ router.get('/', async (req, res) => {
 // @route   POST api/auction/list
 router.post('/list', auth, async (req, res) => {
   const { itemId, startPrice, durationHours } = req.body;
+
+  if (!isValidPositiveInteger(startPrice) || !isValidPositiveInteger(durationHours)) {
+    return res.status(400).json({ msg: 'Invalid price or duration' });
+  }
+
   try {
     const user = await User.findById(req.user.id);
     const itemIndex = user.inventory.findIndex(i => i.item.toString() === itemId);
@@ -45,6 +51,11 @@ router.post('/list', auth, async (req, res) => {
 // @route   POST api/auction/bid/:id
 router.post('/bid/:id', auth, async (req, res) => {
   const { amount } = req.body;
+
+  if (!isValidPositiveInteger(amount)) {
+    return res.status(400).json({ msg: 'Invalid bid amount' });
+  }
+
   try {
     const auction = await Auction.findById(req.params.id);
     if (!auction || auction.status !== 'active') return res.status(404).json({ msg: 'Auction not active' });
