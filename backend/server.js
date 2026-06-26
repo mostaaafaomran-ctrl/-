@@ -13,6 +13,11 @@ app.use(express.json());
 
 // MongoDB Connection
 const startServer = async () => {
+    if (!process.env.JWT_SECRET) {
+        console.error('FATAL ERROR: JWT_SECRET is not defined.');
+        process.exit(1);
+    }
+
     let mongoUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/ezolve-world';
 
     if (process.env.NODE_ENV !== 'production') {
