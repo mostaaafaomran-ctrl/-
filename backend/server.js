@@ -7,6 +7,12 @@ const { MongoMemoryServer } = require('mongodb-memory-server');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// Enforce JWT_SECRET in production
+if (process.env.NODE_ENV === 'production' && !process.env.JWT_SECRET) {
+    console.error('FATAL ERROR: JWT_SECRET is not defined in production environment.');
+    process.exit(1);
+}
+
 // Middleware
 app.use(cors());
 app.use(express.json());
