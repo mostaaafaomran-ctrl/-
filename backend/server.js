@@ -13,6 +13,12 @@ app.use(express.json());
 
 // MongoDB Connection
 const startServer = async () => {
+    // SECURITY FIX: Ensure JWT_SECRET is set
+    if (!process.env.JWT_SECRET) {
+        console.error('CRITICAL ERROR: JWT_SECRET environment variable is not set.');
+        process.exit(1);
+    }
+
     let mongoUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/ezolve-world';
 
     if (process.env.NODE_ENV !== 'production') {
