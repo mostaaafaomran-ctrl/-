@@ -1,0 +1,4 @@
+## 2025-05-14 - Multi-vector vulnerability in coin transfer and auth
+**Vulnerability:** The coin transfer system allowed negative amount transfers (coin theft) and self-transfers (balance manipulation). Additionally, the backend was susceptible to NoSQL injection via object-based inputs in `findOne` queries and had hardcoded JWT secret fallbacks.
+**Learning:** Incomplete input validation (lack of `Number.isFinite` and positive check) and trust in user-provided types allowed bypassing business logic. Default secrets in code provide a false sense of security and lead to insecure deployments.
+**Prevention:** Always validate numerical inputs using `Number.isFinite()` and range checks. Explicitly cast user-provided query filters to strings. Enforce the presence of environment-based secrets at application startup and remove code fallbacks.
