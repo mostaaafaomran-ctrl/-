@@ -9,7 +9,8 @@ router.post('/register', async (req, res) => {
   const { username, email, password } = req.body;
 
   try {
-    let user = await User.findOne({ email });
+    // Explicitly cast to string to prevent NoSQL injection
+    let user = await User.findOne({ email: String(email) });
     if (user) return res.status(400).json({ msg: 'User already exists' });
 
     user = new User({ username, email, password });
@@ -35,7 +36,8 @@ router.post('/login', async (req, res) => {
   const { email, password } = req.body;
 
   try {
-    let user = await User.findOne({ email });
+    // Explicitly cast to string to prevent NoSQL injection
+    let user = await User.findOne({ email: String(email) });
     if (!user) return res.status(400).json({ msg: 'Invalid Credentials' });
 
     const isMatch = await bcrypt.compare(password, user.password);
