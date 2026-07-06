@@ -1,0 +1,4 @@
+## 2025-05-14 - Negative Transfer and NoSQL Injection Safeguards
+**Vulnerability:** The `/api/user/transfer` route lacked validation for the `amount` field, allowing negative values that resulted in unintended coin gains (stealing). It also lacked explicit casting for `recipientUsername`, making it potentially vulnerable to NoSQL injection via object-based inputs (e.g., `{"$ne": null}`).
+**Learning:** In MongoDB/Mongoose applications, relying on implicit type conversion for user input in queries or arithmetic operations can lead to significant logic flaws and security bypasses.
+**Prevention:** Always validate numerical inputs using `Number.isFinite()` and ensure they are within expected ranges (e.g., `> 0` for transfers). Explicitly cast string inputs used in database queries using `String()` to prevent NoSQL operator injection.
