@@ -19,6 +19,7 @@
     "mongoose": "^9.7.1"
   },
   "devDependencies": {
+    "axios": "^1.18.1",
     "mongodb-memory-server": "^11.2.0"
   }
 }
