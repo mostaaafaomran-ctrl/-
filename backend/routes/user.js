@@ -92,11 +92,18 @@ router.post('/upgrade-vip', auth, async (req, res) => {
 // @route   POST api/user/transfer
 router.post('/transfer', auth, async (req, res) => {
   const { recipientUsername, amount } = req.body;
+
+  // Numerical validation
+  if (!Number.isFinite(amount) || amount <= 0) {
+    return res.status(400).json({ msg: 'Invalid amount' });
+  }
+
   try {
     const sender = await User.findById(req.user.id);
     if (sender.coins < amount) return res.status(400).json({ msg: 'Insufficient coins' });
 
-    const recipient = await User.findOne({ username: recipientUsername });
+    // Explicitly cast recipientUsername to String to prevent NoSQL injection
+    const recipient = await User.findOne({ username: String(recipientUsername) });
     if (!recipient) return res.status(404).json({ msg: 'Recipient not found' });
 
     sender.coins -= amount;
