@@ -18,3 +18,5 @@ Please include the following information in your report:
 - Potential impact.
 
 We will acknowledge your report within 48 hours and provide a timeline for a fix.
+
+**Please do not report security vulnerabilities through public GitHub issues.**
